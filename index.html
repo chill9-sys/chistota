@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЧИСТОТА+ — химчистка мебели и ковров</title>
+  <meta name="description" content="Профессиональная химчистка кресел, диванов, кроватей и ковров. 3D-подбор услуги, онлайн-заявка и программа лояльности для постоянных клиентов." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <a href="#hero" class="logo">ЧИСТОТА<span>+</span></a>
+    <nav class="nav" id="nav">
+      <a href="#services" class="nav__link">Услуги</a>
+      <a href="#loyalty" class="nav__link">Бонусы</a>
+      <a href="#order" class="nav__link">Заявка</a>
+      <a href="#contacts" class="nav__link">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <button class="btn btn--ghost" id="accountBtn" type="button">Войти</button>
+      <button class="burger" id="burger" type="button" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero__text">
+      <p class="hero__eyebrow">Химчистка мебели с 2008 года</p>
+      <h1 class="hero__title">Чистота, которой<br />можно <span class="accent">доверять</span></h1>
+      <p class="hero__subtitle">
+        Профессиональная химчистка кресел, диванов, кроватей и ковров.
+        Выберите услугу в 3D, оставьте заявку онлайн и копите бонусы.
+      </p>
+      <div class="hero__actions">
+        <a href="#services" class="btn btn--primary">Выбрать услугу</a>
+        <a href="#order" class="btn btn--outline">Оставить заявку</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><b>15+</b><span>лет опыта</span></div>
+        <div class="stat"><b>30 000+</b><span>клиентов</span></div>
+        <div class="stat"><b>4.9</b><span>средний рейтинг</span></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__badge">
+        <span class="hero__badge-num">24ч</span>
+        <span class="hero__badge-text">выезд на дом</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги с 3D-вкладками -->
+  <section class="services section" id="services">
+    <div class="section__head">
+      <p class="section__eyebrow">Наши услуги</p>
+      <h2 class="section__title">Выберите предмет <span class="accent">мебели</span></h2>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab is-active" data-tab="chair" role="tab">Кресла</button>
+      <button class="tab" data-tab="sofa" role="tab">Диваны</button>
+      <button class="tab" data-tab="bed" role="tab">Кровати</button>
+      <button class="tab" data-tab="carpet" role="tab">Ковры</button>
+    </div>
+
+    <div class="viewer">
+      <div class="viewer__canvas" id="viewerCanvas"></div>
+      <div class="viewer__info">
+        <div class="viewer__info-body">
+          <p class="viewer__eyebrow" id="serviceEyebrow">Кресла</p>
+          <h3 class="viewer__title" id="serviceTitle">Химчистка кресел</h3>
+          <p class="viewer__desc" id="serviceDesc">
+            Глубокая чистка обивки кресла с удалением пятен и запахов. Безопасные
+            средства для ткани и кожи, сушка на месте.
+          </p>
+          <ul class="viewer__features" id="serviceFeatures">
+            <li>Удаление пятен и разводов</li>
+            <li>Нейтрализация запахов</li>
+            <li>Гипоаллергенные средства</li>
+          </ul>
+          <div class="viewer__price">
+            <span class="viewer__price-label">от</span>
+            <span class="viewer__price-num" id="servicePrice">1 500 ₽</span>
+            <span class="viewer__price-time" id="serviceTime">~40 мин</span>
+          </div>
+          <div class="viewer__actions">
+            <button class="btn btn--primary" id="orderServiceBtn" type="button">Заказать услугу</button>
+            <button class="btn btn--ghost" id="resetViewBtn" type="button">Сбросить вид</button>
+          </div>
+        </div>
+        <p class="viewer__hint">Вращайте модель мышью или пальцем</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Программа лояльности -->
+  <section class="loyalty section" id="loyalty">
+    <div class="section__head">
+      <p class="section__eyebrow">Для постоянных клиентов</p>
+      <h2 class="section__title">Программа <span class="accent">лояльности</span></h2>
+      <p class="section__lead">Копите бонусы с каждой заявки и повышайте уровень — скидки растут вместе с вами.</p>
+    </div>
+
+    <div class="loyalty__grid">
+      <div class="loyalty__card">
+        <div class="loyalty__status">
+          <span class="loyalty__level" id="loyaltyLevel">Гость</span>
+          <span class="loyalty__points"><b id="loyaltyPoints">0</b> бонусов</span>
+        </div>
+        <div class="loyalty__bar"><span id="loyaltyBar" style="width:0%"></span></div>
+        <p class="loyalty__next" id="loyaltyNext">Зарегистрируйтесь, чтобы начать копить бонусы.</p>
+        <div class="loyalty__legend">
+          <span>1 ₽ = 1 бонус</span>
+          <span>1 бонус = 1 ₽ скидки</span>
+        </div>
+      </div>
+
+      <div class="loyalty__levels">
+        <article class="level-card">
+          <div class="level-card__dot" style="--c:#9fb8d6"></div>
+          <h4>Серебро</h4>
+          <p>от 0 бонусов</p>
+          <span class="level-card__discount">5% скидка</span>
+        </article>
+        <article class="level-card">
+          <div class="level-card__dot" style="--c:#2fa36b"></div>
+          <h4>Золото</h4>
+          <p>от 2 000 бонусов</p>
+          <span class="level-card__discount">10% скидка</span>
+        </article>
+        <article class="level-card">
+          <div class="level-card__dot" style="--c:#1f6fd0"></div>
+          <h4>Платина</h4>
+          <p>от 5 000 бонусов</p>
+          <span class="level-card__discount">15% скидка</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Заявка -->
+  <section class="order section" id="order">
+    <div class="section__head">
+      <p class="section__eyebrow">Онлайн-заявка</p>
+      <h2 class="section__title">Оставьте <span class="accent">заявку</span></h2>
+      <p class="section__lead">Заполните форму — мы перезвоним в течение 15 минут и согласуем удобное время.</p>
+    </div>
+
+    <div class="order__wrap">
+      <!-- Форма регистрации -->
+      <form class="card form" id="registerForm" novalidate>
+        <h3 class="card__title">Регистрация клиента</h3>
+        <p class="card__hint">Нужна один раз, чтобы копить бонусы и видеть историю заявок.</p>
+        <div class="field">
+          <label for="regName">Имя</label>
+          <input type="text" id="regName" name="name" placeholder="Ваше имя" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="regPhone">Телефон</label>
+          <input type="tel" id="regPhone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required />
+        </div>
+        <div class="field">
+          <label for="regEmail">Email <span class="muted">(необязательно)</span></label>
+          <input type="email" id="regEmail" name="email" placeholder="you@mail.ru" autocomplete="email" />
+        </div>
+        <button class="btn btn--primary btn--full" type="submit" id="registerSubmit">Зарегистрироваться</button>
+        <p class="form__msg" id="registerMsg"></p>
+      </form>
+
+      <!-- Форма заявки -->
+      <form class="card form" id="orderForm" novalidate>
+        <h3 class="card__title">Заявка на химчистку</h3>
+        <p class="card__hint" id="orderHint">Сначала зарегистрируйтесь, чтобы отправить заявку.</p>
+        <div class="field">
+          <label for="orderService">Услуга</label>
+          <select id="orderService" name="service">
+            <option value="chair">Кресла — от 1 500 ₽</option>
+            <option value="sofa">Диваны — от 2 500 ₽</option>
+            <option value="bed">Кровати — от 3 000 ₽</option>
+            <option value="carpet">Ковры — от 1 200 ₽</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="orderAddress">Адрес</label>
+          <input type="text" id="orderAddress" name="address" placeholder="Улица, дом, квартира" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="orderDate">Дата</label>
+            <input type="date" id="orderDate" name="date" required />
+          </div>
+          <div class="field">
+            <label for="orderTime">Время</label>
+            <input type="time" id="orderTime" name="time" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="orderComment">Комментарий <span class="muted">(необязательно)</span></label>
+          <textarea id="orderComment" name="comment" rows="2" placeholder="Тип ткани, пятна, пожелания"></textarea>
+        </div>
+        <button class="btn btn--primary btn--full" type="submit" id="orderSubmit" disabled>Отправить заявку</button>
+        <p class="form__msg" id="orderMsg"></p>
+      </form>
+
+      <!-- История заявок -->
+      <div class="card history">
+        <h3 class="card__title">Мои заявки</h3>
+        <p class="card__hint" id="historyHint">Здесь появятся ваши заявки после регистрации.</p>
+        <ul class="history__list" id="historyList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты / футер -->
+  <footer class="footer" id="contacts">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#hero" class="logo">ЧИСТОТА<span>+</span></a>
+        <p>Профессиональная химчистка мебели и ковров.<br />Работаем с 2008 года.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Контакты</h4>
+        <a href="tel:+79990000000">+7 999 000-00-00</a>
+        <a href="mailto:hi@chistota.plus">hi@chistota.plus</a>
+        <span>Москва, ул. Чистая, 8</span>
+      </div>
+      <div class="footer__col">
+        <h4>Режим работы</h4>
+        <span>Пн–Вс: 08:00 — 22:00</span>
+        <span>Выезд на дом 24/7</span>
+      </div>
+      <div class="footer__col">
+        <h4>Соцсети</h4>
+        <a href="#">Telegram</a>
+        <a href="#">VK</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 ЧИСТОТА+. Все права защищены.</span>
+      <span>3D-модели на Three.js</span>
+    </div>
+  </footer>
+
+  <!-- Модалка входа / профиля -->
+  <div class="modal" id="accountModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="modal__close" data-close type="button" aria-label="Закрыть">×</button>
+      <div id="accountContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script src="js/three3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
